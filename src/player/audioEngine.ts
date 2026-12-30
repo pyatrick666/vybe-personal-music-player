@@ -18,7 +18,7 @@ class AudioEngine {
     this.audio.addEventListener('ended', () => this.patch({ isPlaying: false, currentTime: 0 }));
   }
 
-  subscribe(listener: Listener) { this.listeners.add(listener); listener(this.state); return () => this.listeners.delete(listener); }
+  subscribe(listener: Listener) { this.listeners.add(listener); listener(this.state); return () => { this.listeners.delete(listener); }; }
   getState() { return this.state; }
   private patch(partial: Partial<AudioState>) { this.state = { ...this.state, ...partial }; this.listeners.forEach(listener => listener(this.state)); }
 
