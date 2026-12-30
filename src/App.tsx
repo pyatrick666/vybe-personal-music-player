@@ -41,7 +41,7 @@ function AppShell() {
       <img src={track.artworkUrl || '/vybe-mark.svg'} alt="" />
       <div className="track-meta"><strong>{track.title}</strong><span>{track.artist} · {track.album}</span></div>
       <a className="license" href={track.licenseUrl} target="_blank" rel="noreferrer">License</a>
-      <button className="icon-button" aria-label={isLiked(track.id) ? 'Unlike track' : 'Like track'} onClick={() => toggleLike(track)}><Heart size={17} fill={liked.includes(track.id) ? 'currentColor' : 'none'}/></button>
+      <button className="icon-button" aria-label={isLiked(track.id) ? 'Unlike track' : 'Like track'} onClick={() => toggleLike(track)}><Heart size={17} fill={isLiked(track.id) ? 'currentColor' : 'none'}/></button>
       <button className="play-button" aria-label={player.currentTrack?.id === track.id && player.isPlaying ? 'Pause' : 'Play'} onClick={() => player.currentTrack?.id === track.id ? audioEngine.toggle() : audioEngine.playTrack(track).catch(() => setError('Playback could not start. Try another track.'))}>{player.currentTrack?.id === track.id && player.isPlaying ? <Pause size={17}/> : <Play size={17}/>}</button>
     </article>)}</div>;
   }
